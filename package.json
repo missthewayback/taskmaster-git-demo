@@ -1,0 +1,12 @@
+{
+  "name": "taskmaster",
+  "version": "0.1.0",
+  "description": "A simple CLI Task Manager - Git Branching Demo Project",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Tests coming soon...\""
+  },
+  "keywords": ["task-manager", "cli", "demo"],
+  "license": "MIT"
+}
