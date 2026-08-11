@@ -16,8 +16,17 @@ function deleteTask(id) {
   return deleted;
 }
 
+// Mark a task as completed. Returns the updated task or null if not found.
+function completeTask(id) {
+  const task = tasks.find((t) => t.id === id);
+  if (!task) return null;
+  task.completed = true;
+  return task;
+}
+
 module.exports = {
   tasks,
   generateId,
   deleteTask,
+  completeTask,
 };
