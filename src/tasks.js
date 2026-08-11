@@ -27,9 +27,27 @@ function listTasks(filter = "all") {
   return [...tasks];
 }
 
+// Delete a task by ID. Returns the deleted task or null if not found.
+function deleteTask(id) {
+  const index = tasks.findIndex((t) => t.id === id);
+  if (index === -1) return null;
+  const [deleted] = tasks.splice(index, 1);
+  return deleted;
+}
+
+// Mark a task as completed. Returns the updated task or null if not found.
+function completeTask(id) {
+  const task = tasks.find((t) => t.id === id);
+  if (!task) return null;
+  task.completed = true;
+  return task;
+}
+
 module.exports = {
   tasks,
   generateId,
   addTask,
   listTasks,
+  deleteTask,
+  completeTask,
 };
