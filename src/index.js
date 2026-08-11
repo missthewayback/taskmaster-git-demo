@@ -5,12 +5,12 @@ const { addTask, listTasks, deleteTask, completeTask } = require("./tasks");
 
 const command = process.argv[2];
 
-console.log("TaskMaster v0.1.0");
+console.log("TaskMaster v0.2.0");
 console.log("===================");
 
 if (!command) {
   console.log("Usage: node src/index.js <command> [args]");
-  console.log("Available commands: add, list, delete, done");
+  console.log("Available commands: add, list, delete, done, help");
   process.exit(0);
 }
 
@@ -74,8 +74,19 @@ switch (command) {
     }
     break;
   }
+  case "help": {
+    console.log("TaskMaster - CLI Task Manager");
+    console.log("");
+    console.log("Commands:");
+    console.log("  add <title> [desc]  Add a new task");
+    console.log("  list [filter]       List tasks (all/done/pending)");
+    console.log("  delete <id>         Delete a task by ID");
+    console.log("  done <id>           Mark a task as completed");
+    console.log("  help                Show this help message");
+    break;
+  }
   default:
     console.log(`Unknown command: ${command}`);
-    console.log("Available commands: add, list, delete, done");
+    console.log("Available commands: add, list, delete, done, help");
     process.exit(1);
 }
