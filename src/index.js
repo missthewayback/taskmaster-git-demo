@@ -6,7 +6,7 @@ const { exportToJSON, exportToCSV } = require("./export");
 
 const command = process.argv[2];
 
-console.log("TaskMaster v0.2.0");
+console.log("TaskMaster v1.0.0");
 console.log("===================");
 
 if (!command) {
