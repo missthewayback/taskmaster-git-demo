@@ -2,6 +2,7 @@
 // Entry point - command dispatcher
 
 const { addTask, listTasks, deleteTask, completeTask } = require("./tasks");
+const { exportToJSON, exportToCSV } = require("./export");
 
 const command = process.argv[2];
 
@@ -10,7 +11,7 @@ console.log("===================");
 
 if (!command) {
   console.log("Usage: node src/index.js <command> [args]");
-  console.log("Available commands: add, list, delete, done");
+  console.log("Available commands: add, list, delete, done, export");
   process.exit(0);
 }
 
@@ -74,8 +75,25 @@ switch (command) {
     }
     break;
   }
+  case "export": {
+    const format = process.argv[3] || "json";
+    const filepath = process.argv[4];
+    const allTasks = listTasks("all");
+    if (allTasks.length === 0) {
+      console.log("No tasks to export.");
+      process.exit(0);
+    }
+    if (format === "csv") {
+      const out = exportToCSV(allTasks, filepath);
+      console.log(`Tasks exported to ${out} (CSV format)`);
+    } else {
+      const out = exportToJSON(allTasks, filepath);
+      console.log(`Tasks exported to ${out} (JSON format)`);
+    }
+    break;
+  }
   default:
     console.log(`Unknown command: ${command}`);
-    console.log("Available commands: add, list, delete, done");
+    console.log("Available commands: add, list, delete, done, export");
     process.exit(1);
 }
